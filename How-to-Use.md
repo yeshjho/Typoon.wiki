@@ -1,5 +1,5 @@
-[![ko](https://img.shields.io/badge/lang-ko-blue)]()
-[![en](https://img.shields.io/badge/lang-en-red)]()
+[![ko](https://img.shields.io/badge/lang-ko-blue)](https://github.com/yeshjho/Typoon/wiki/%EC%82%AC%EC%9A%A9-%EB%B0%A9%EB%B2%95)
+[![en](https://img.shields.io/badge/lang-en-red)](https://github.com/yeshjho/Typoon/wiki/How-to-Use)
 
 # How to Use
 ## Overview
