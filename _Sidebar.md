@@ -1,6 +1,4 @@
-<img src="https://raw.githubusercontent.com/yeshjho/Typoon/main/icon.ico" width="60"><br />
-
-
+<img src="https://raw.githubusercontent.com/yeshjho/Typoon/main/icon.ico" width="60"> <br />
 
 <img src="https://img.shields.io/badge/lang-ko-blue">
 
