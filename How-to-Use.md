@@ -7,7 +7,7 @@ Upon installation, it will create a shortcut to Typoon in the startup program fo
 
 When started, it creates a system tray icon. Clicking on this icon will pop up a menu containing `Turn On/Off`, `Open Config`, `Open Match`, and `Exit`. The 'Open *' items will open the [config](#Config) file and the [match](#Match) file with the default program repectively.
 
-You can toggle on/off with ctrl-shift-T by default. You can change the combination in the [config](#hotkey_toggle_on_off) file.
+You can toggle on/off with ctrl-alt-shift-T by default. You can change the combination in the [config](#hotkey_toggle_on_off) file.
 
 So, how can you specify what texts should be replaced to what texts?
 You do it in the **match file**. A match file is basically a list of pairs of a trigger and a replace, possibly with some options. It's in the [JSON5](https://json5.org/) format. For a detailed explanation, jump to the [match](#Match) part.
