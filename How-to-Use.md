@@ -178,7 +178,7 @@ The config file is located in `%appdata%/Typoon` on Windows. Alternatively, you 
 ### `hotkey_toggle_on_off`
   The hotkey to toggle Typoon on and off. If you don't want to set a hotkey for this feature, simply delete this field entirely (removing the `key` field is enough, actually).
   
-  Defaulted to `ctrl-shift-t`.
+  Defaulted to `ctrl-alt-shift-t`.
   - `ctrl` - Whether the control key should be held.
   - `alt` - Whether the alt key should be held.
   - `shift` - Whether the shift key should be held.
