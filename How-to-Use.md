@@ -28,11 +28,19 @@ If you prefer to learn by examples, you might want to jump right to the [example
 ### Trigger
 A trigger specifies the text to be detected and should be replaced. A match should have 1 or more triggers. If there is only 1, you can set it with the `trigger` field. For 1 or more triggers, use the `triggers` field and put them in a list.
 
-### Replace
-A replace specifies the replacement text that will take place in the trigger text's position. A match should have one replace. Set it with the `replace` field.
+### Replace Text
+It specifies the replacement text that will take place in the trigger text. Set it with the `replace` field. Every match should have a `replace`, `replace_image`, or `replace_command`.
 
 #### Cursor Position
 When specifying the replacement text, you can optionally indicate the position of the cursor. The default indicator is `|_|`, but you can change it to whatever you want in the [config file](#cursor_placeholder).
+
+### Replace Image
+It specifies the path to the replacement image that will take place in the trigger text. Set it with the `replace_image` field. It pastes the image with the 'Paste' function. Every match should have a `replace`, `replace_image`, or `replace_command`.
+
+Formats supported: `BMP`, `GIF`, `JPEG`, `PNG`, `TIFF`, `Exif`, `WMF`, and `EMF`
+
+### Replace Command
+It specifies the command to be run which output replaces the trigger text. Set it with the `replace_command` field. Every match should have a `replace`, `replace_image`, or `replace_command`.
 
 ### Options
 All toggle options are defaulted to `false`.
@@ -71,9 +79,47 @@ All toggle options are defaulted to `false`.
     
     Valid only if the last letter of the replacement string is a Hangeul letter, `full_composite` is `false`, and the cursor position of the replacement string is at the last(unset).
 
+### Groups
+You can group some matches to share common options. Put the data according to the following hierarchy:
+(root)
+- groups
+    - (entry 1)
+        - (option 1)
+        - (option 2)
+        - matches
+    - (entry 2)
+        ...
+
+### Import
+You can imports other match files. If the path is relative, it'll find from the current match file. List them in the `imports` field.
+
 ### Example
 ```json5
 {
+    // Imports all the match files listed in here.
+    imports: ['C:/some/other/match_file.json5', '../another/match_file.json5'],
+
+    groups: [
+        {
+            case_sensitive: true,
+            // All the triggers of the matches below are now case sensitive.
+            matches: [
+                {
+                    trigger: 'some',
+                    replace: 'words'
+                },
+                {
+                    trigger: 'other',
+                    replace: 'words',
+                    word: true,  // This match is now effectively case_sensitive + word
+                }
+            ]
+        },
+        {
+            ...
+        }
+    ],
+
     matches: [
         {
             trigger: 'aaaa',
@@ -135,7 +181,18 @@ All toggle options are defaulted to `false`.
             replace: 'mixed혼합',
             keep_composite: true
             // `혼합mixed` -> `mixed혼합`. Also, the type mode will be in Korean mode.
-        }
+        },
+
+        {
+            trigger: ';pepe',
+            replace_image: 'C:/path/to/pepe.jpg'
+            // It pastes the image of the given path when you type ;pepe.
+        },
+        {
+            trigger: ';datetime',
+            replace_command: 'echo %date%%time%'
+            // It runs the `echo %date%%time%` when you type ;datetime and replace the trigger with the output of the command.
+        },
     ]
 }
 ```
