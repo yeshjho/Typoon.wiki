@@ -14,6 +14,8 @@ You do it in the **match file**. A match file is basically a list of pairs of a 
 
 If you are looking for a way to change some *options*, you should check out the **config file**. It's also in the [JSON5](https://json5.org/) format. Do the notifications bother you? You can turn them off! Does the toggle on/off hotkey collide with a program you use? You can change it! For a complete list and detailed explanations, jump to the [config](#Config) part.
 
+You can make Typoon to be automatically turned on/off or to use different match files depending on the program currently selected. To get more info about this, jump to [here](#program_overrides).
+
 ## Match
 Matches are the core of the program. They denote what texts should be replaced with what texts.
 
@@ -235,13 +237,26 @@ The config file is located in `%appdata%/Typoon` on Windows. Alternatively, you 
 ### `hotkey_toggle_on_off`
   The hotkey to toggle Typoon on and off. If you don't want to set a hotkey for this feature, simply delete this field entirely (removing the `key` field is enough, actually).
   
-  Defaulted to `ctrl-alt-shift-t`.
+  Defaulted to `ctrl-alt-shift-s`.
   - `ctrl` - Whether the control key should be held.
   - `alt` - Whether the alt key should be held.
   - `shift` - Whether the shift key should be held.
   - `win` - *Windows only.* Whether the Windows key should be held. Note that this is not recommended since hotkeys involving the Windows key are reserved.
   - `cmd` - *Mac only.* Whether the command key should be held. *\*Note that Mac is not supported currently.\**
   - `key` - The main key. Case insensitive. Refer to the [key list]() for the key-text pairs. 
+
+### `hotkey_get_program_name`
+  The hotkey to copy the name of the current program to the clipboard. It can be used for program-based config below. The rest is the same as the above.
+
+  Defaulted to `ctrl-alt-shift-d`.
+
+### `program_overrides`
+  Overriding configs depending on the program currently active. It's a list with compounds comprised of:
+  - `programs`: A list of the name of the programs. They can be obtained with the [hotkey](hotkey_get_program_name) above.
+  - `disable`: If set to `true`, Typoon will be disabled while you're using these programs.
+  - `match_file_path`: If set, the match file residing at this path will be used instead of the default one.
+  - `includes`: A list of the match file paths that will be combined to the base match file.
+  - `excludes`: Prevent the match files that are being used from importing these match files.
 
 ### Example
 ```json5
@@ -257,6 +272,42 @@ The config file is located in `%appdata%/Typoon` on Windows. Alternatively, you 
     alt: true,
     shift: true,
     key: "O"
-  }  // The hotkey for toggling on and off is now ctrl-alt-shift-o
+  },  // The hotkey for toggling on and off is now ctrl-alt-shift-o
+  hotkey_get_program_name: {
+    ctrl: true,
+    alt: true,
+    key: "p"
+  },  // The hotkey for getting the name of the current window is now ctrl-alt-p.
+  program_overrides: [
+    {
+      programs: [
+        "Discord",
+        "Microsoft Visual Studio 2022"
+      ],
+      includes: [
+        'match/discord.json5',
+      ]
+    },  // When you're using Discord and Visual Studio, match/discord.json5 will be added on top of the base match file.
+    {
+      programs: [
+        "KakaoTalk",
+      ],
+      disable: true
+    },  // Disables Typoon when using KakaoTalk.
+    {
+      programs: [
+        "Chrome",
+      ],
+      excludes: [
+        'match/images.json5',
+      ]
+    },  // Ignore the import of match/images.json5 while using Chrome.
+    {
+      programs: [
+        "Notepad",
+      ],
+      match_file_path: "match/discord.json5",
+    },  // Use the match/discord.json5 instead of the default one when using Notepad.
+  ]
 }
 ```
