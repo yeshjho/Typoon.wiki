@@ -54,13 +54,19 @@ All toggle options are defaulted to `false`.
 
   - `word`
 
-    If set to `true`, makes the trigger detected only when the text is separated to be a word.
+    If set to `true`, makes the trigger to be detected only when the text is separated to be a word.
+
+    Valid only if `kor_eng_insensitive` is `false`.
 
   - `full_composite`
 
-    *Hangeul Only.* If set to `true`, makes the trigger detected only when the composition of the last letter is finished.
+    *Hangeul Only.* If set to `true`, makes the trigger to be detected only when the composition of the last letter is finished.
 
-    Valid only if the last letter of the trigger string is a Hangeul letter and `word` is `false`.
+    Valid only if the last letter of the trigger string is a Hangeul letter, `word` is `false`, and `kor_eng_insensitive` is `false`.
+
+  - `kor_eng_insensitive`
+
+    If set to `true`, makes the trigger to be detected regardless of it's typed in Korean mode or English mode.
 
 #### Options that affect replacements
   - `propagate_case`
@@ -183,6 +189,18 @@ You can imports other match files. If the path is relative, it'll find from the 
             replace: 'mixed혼합',
             keep_composite: true
             // `혼합mixed` -> `mixed혼합`. Also, the type mode will be in Korean mode.
+        },
+        {
+            trigger: '안녕',
+            replace: 'Hello',
+            kor_eng_insensitive: true
+            // `안녕` / `dkssud` -> `Hello`.
+        },
+        {
+            trigger: 'Hello',
+            replace: '안녕',
+            kor_eng_insensitive: true
+            // `Hello` / `ㅗ디ㅣㅐ` -> `안녕`.
         },
 
         {
