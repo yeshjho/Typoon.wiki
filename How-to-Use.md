@@ -50,7 +50,7 @@ All toggle options are defaulted to `false`.
 #### Options that affect triggers
   - `case_sensitive`
 
-    If set to `true`, makes the trigger case sensitive.
+    *Latin Only.* If set to `true`, makes the trigger case sensitive.
 
   - `word`
 
@@ -71,13 +71,13 @@ All toggle options are defaulted to `false`.
 #### Options that affect replacements
   - `propagate_case`
 
-    If set to `true`, propagates the case of the string that triggered the match to the replacement string.
+    *Latin Only.* If set to `true`, propagates the case of the string that triggered the match to the replacement string.
 
     Valid only if `case_sensitive` is `false` and there is at least one cased alphabet in the trigger string.
 
   - `uppercase_style`
 
-    Can be either `capitalize_words` or `first_letter`. If set to `capitalize_words`, the first letters of each words are capitalized when they should be. If set to `first_letter`, Only the first letter of the entire string will be capitalized even if the string is multi-word.
+    *Latin Only.* Can be either `capitalize_words` or `first_letter`. If set to `capitalize_words`, the first letters of each words are capitalized when they should be. If set to `first_letter`, Only the first letter of the entire string will be capitalized even if the string is multi-word.
 
     Valid only if `propagate_case` is `true`.
 
